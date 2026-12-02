@@ -63,15 +63,15 @@ export function CollectionShowcase({
     <section
       id="collection"
       ref={sectionRef}
-      className="relative border-t border-white/10 bg-[#080b12] py-24 text-[#f4f6fa] sm:py-32"
+      className="relative border-t border-white/10 bg-[#080b12] py-16 text-[#f4f6fa] sm:py-24 lg:py-32"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-10 md:flex-row md:items-end">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+        <div className="flex flex-col justify-between gap-5 border-b border-white/10 pb-8 sm:gap-6 sm:pb-10 md:flex-row md:items-end">
           <div>
-            <p className="font-mono text-[11px] tracking-[0.28em] text-white/50 uppercase">
+            <p className="font-mono text-[11px] tracking-[0.24em] text-white/50 uppercase sm:tracking-[0.28em]">
               La Collection Complète · 01 — 06
             </p>
-            <h2 className="mt-3 font-serif text-4xl font-light tracking-[0.04em] sm:text-5xl lg:text-6xl">
+            <h2 className="mt-3 font-serif text-3xl font-light tracking-[0.04em] sm:text-5xl lg:text-6xl">
               Six Olfactory Worlds
             </h2>
           </div>
@@ -81,7 +81,7 @@ export function CollectionShowcase({
           </p>
         </div>
 
-        <div className="mt-14 grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-14 sm:grid-cols-2 sm:gap-7 lg:grid-cols-3">
           {fragrances.map((item) => {
             const isActive = item.id === activeFragranceId;
             return (
@@ -122,7 +122,7 @@ export function CollectionShowcase({
                   </div>
                 </div>
 
-                <div className="flex flex-1 flex-col justify-between p-6">
+                <div className="flex flex-1 flex-col justify-between p-5 sm:p-6">
                   <div>
                     <p
                       className="text-[11px] font-medium tracking-[0.22em] uppercase"
@@ -130,7 +130,7 @@ export function CollectionShowcase({
                     >
                       {item.subtitle}
                     </p>
-                    <h3 className="mt-2 font-serif text-3xl font-light tracking-[0.04em]">
+                    <h3 className="mt-2 font-serif text-2xl font-light tracking-[0.04em] sm:text-3xl">
                       {item.name}
                     </h3>
                     <p className="mt-3 text-sm leading-relaxed text-white/62">
@@ -139,7 +139,7 @@ export function CollectionShowcase({
                   </div>
 
                   <div className="mt-6 border-t border-white/10 pt-5">
-                    <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-white/55">
+                    <div className="flex flex-wrap gap-x-2.5 gap-y-1 text-[11px] text-white/55 sm:gap-x-3">
                       <span>{item.notes.top[0]}</span>
                       <span>·</span>
                       <span>{item.notes.heart[0]}</span>
@@ -147,7 +147,7 @@ export function CollectionShowcase({
                       <span>{item.notes.base[0]}</span>
                     </div>
 
-                    <div className="mt-5 flex items-center justify-between gap-3">
+                    <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                       <button
                         type="button"
                         onClick={() => {
@@ -156,7 +156,7 @@ export function CollectionShowcase({
                             .getElementById("hero")
                             ?.scrollIntoView({ behavior: "smooth" });
                         }}
-                        className="cursor-pointer text-[11px] font-medium tracking-[0.22em] text-white/80 uppercase transition hover:text-white"
+                        className="min-h-[40px] cursor-pointer py-2 text-[11px] font-medium tracking-[0.2em] text-white/80 uppercase transition hover:text-white sm:tracking-[0.22em]"
                       >
                         Experience in Hero
                       </button>
@@ -164,7 +164,7 @@ export function CollectionShowcase({
                       <button
                         type="button"
                         onClick={() => onDiscover(item)}
-                        className="cursor-pointer rounded-full border border-white/20 px-4 py-1.5 text-[10px] font-medium tracking-[0.22em] uppercase transition hover:bg-white hover:text-black"
+                        className="min-h-[40px] cursor-pointer rounded-full border border-white/20 px-5 py-2 text-[10px] font-medium tracking-[0.22em] uppercase transition hover:bg-white hover:text-black"
                       >
                         Dossier
                       </button>

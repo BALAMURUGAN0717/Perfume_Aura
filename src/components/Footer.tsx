@@ -1,7 +1,7 @@
 export function Footer() {
   return (
     <footer className="border-t border-white/10 bg-[#06080d] py-12 text-[#f4f6fa]">
-      <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-8 px-5 sm:flex-row sm:items-center sm:px-8 lg:px-12">
+      <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-6 px-4 sm:flex-row sm:items-center sm:gap-8 sm:px-8 lg:px-12">
         <div>
           <p className="text-xs font-medium tracking-[0.34em] uppercase">
             MAISON AURA
@@ -11,17 +11,17 @@ export function Footer() {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-6 text-[11px] tracking-[0.22em] text-white/60 uppercase">
-          <a href="#hero" className="transition hover:text-white">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] tracking-[0.22em] text-white/60 uppercase">
+          <a href="#hero" className="py-1 transition hover:text-white">
             Stage
           </a>
-          <a href="#collection" className="transition hover:text-white">
+          <a href="#collection" className="py-1 transition hover:text-white">
             Collection
           </a>
-          <a href="#notes" className="transition hover:text-white">
+          <a href="#notes" className="py-1 transition hover:text-white">
             Notes
           </a>
-          <a href="#story" className="transition hover:text-white">
+          <a href="#story" className="py-1 transition hover:text-white">
             Our Story
           </a>
         </div>

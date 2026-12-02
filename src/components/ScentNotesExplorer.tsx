@@ -51,7 +51,7 @@ export function ScentNotesExplorer({
   return (
     <section
       id="notes"
-      className="relative overflow-hidden border-t border-white/10 bg-[#0b0f18] py-24 text-[#f4f6fa] sm:py-32"
+      className="relative overflow-hidden border-t border-white/10 bg-[#0b0f18] py-16 text-[#f4f6fa] sm:py-24 lg:py-32"
     >
       {/* Dynamic Ambient Backdrop from selected fragrance (pre-mounted for 0ms transitions) */}
       <div
@@ -75,14 +75,14 @@ export function ScentNotesExplorer({
         <div className="absolute inset-0 bg-gradient-to-b from-[#0b0f18] via-[#0b0f18]/75 to-[#0b0f18]" />
       </div>
 
-      <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-center">
+      <div className="relative z-10 mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           {/* Left selector list */}
           <div className="lg:col-span-5">
-            <p className="font-mono text-[11px] tracking-[0.28em] text-white/50 uppercase">
+            <p className="font-mono text-[11px] tracking-[0.24em] text-white/50 uppercase sm:tracking-[0.28em]">
               Olfactory Pyramid · Interactive Study
             </p>
-            <h2 className="mt-3 font-serif text-4xl font-light tracking-[0.04em] sm:text-5xl">
+            <h2 className="mt-3 font-serif text-3xl font-light tracking-[0.04em] sm:text-5xl">
               Architecture of Notes
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-white/60">
@@ -136,7 +136,7 @@ export function ScentNotesExplorer({
               ref={detailRef}
               className="overflow-hidden rounded-2xl border border-white/12 bg-[#080b12]/80 glass-panel"
             >
-              <div className="relative aspect-[16/9] overflow-hidden bg-[#080b12]">
+              <div className="relative aspect-[4/3] overflow-hidden bg-[#080b12] sm:aspect-[16/9]">
                 {fragrances.map((item) => (
                   <img
                     key={`notes-card-${item.id}`}
@@ -165,34 +165,34 @@ export function ScentNotesExplorer({
                       "linear-gradient(180deg, rgba(8,11,18,0.12) 0%, rgba(8,11,18,0.92) 100%)",
                   }}
                 />
-                <div className="absolute right-6 bottom-5 left-6 flex flex-wrap items-end justify-between gap-4">
+                <div className="absolute right-4 bottom-4 left-4 flex flex-wrap items-end justify-between gap-3 sm:right-6 sm:bottom-5 sm:left-6 sm:gap-4">
                   <div>
                     <p
-                      className="text-[11px] font-medium tracking-[0.24em] uppercase"
+                      className="text-[10px] font-medium tracking-[0.2em] uppercase sm:text-[11px] sm:tracking-[0.24em]"
                       style={{ color: selected.palette.accent }}
                     >
                       {selected.number} · {selected.origin}
                     </p>
-                    <h3 className="mt-1 font-serif text-3xl font-light sm:text-4xl">
+                    <h3 className="mt-1 font-serif text-2xl font-light sm:text-3xl lg:text-4xl">
                       {selected.name}
                     </h3>
                   </div>
                   <button
                     type="button"
                     onClick={() => onDiscover(selected)}
-                    className="cursor-pointer rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-[10px] font-medium tracking-[0.22em] uppercase transition hover:bg-white hover:text-black"
+                    className="min-h-[38px] cursor-pointer rounded-full border border-white/25 bg-white/10 px-4 py-1.5 text-[10px] font-medium tracking-[0.2em] uppercase transition hover:bg-white hover:text-black sm:tracking-[0.22em]"
                   >
                     Full Dossier
                   </button>
                 </div>
               </div>
 
-              <div className="p-6 sm:p-8">
+              <div className="p-4 sm:p-8">
                 {/* Tier tabs */}
                 <div
                   role="tablist"
                   aria-label="Scent pyramid tier"
-                  className="grid grid-cols-3 gap-2 rounded-full border border-white/10 bg-white/[0.03] p-1"
+                  className="grid grid-cols-3 gap-1.5 rounded-full border border-white/10 bg-white/[0.03] p-1 sm:gap-2"
                 >
                   {(["Top", "Heart", "Base"] as const).map((tier) => {
                     const isTier = tier === activeTier;
@@ -203,7 +203,7 @@ export function ScentNotesExplorer({
                         role="tab"
                         aria-selected={isTier}
                         onClick={() => setActiveTier(tier)}
-                        className="cursor-pointer rounded-full py-2 font-mono text-[11px] tracking-[0.22em] uppercase transition-all duration-300"
+                        className="min-h-[38px] cursor-pointer rounded-full px-1 py-2 font-mono text-[10px] tracking-[0.12em] uppercase transition-all duration-300 sm:text-[11px] sm:tracking-[0.22em]"
                         style={{
                           backgroundColor: isTier
                             ? selected.palette.accent

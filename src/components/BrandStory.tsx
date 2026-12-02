@@ -81,15 +81,15 @@ export function BrandStory() {
     <section
       id="story"
       ref={sectionRef}
-      className="relative border-t border-white/10 bg-[#080b12] py-24 text-[#f4f6fa] sm:py-32"
+      className="relative border-t border-white/10 bg-[#080b12] py-16 text-[#f4f6fa] sm:py-24 lg:py-32"
     >
-      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+      <div className="mx-auto max-w-[1440px] px-4 sm:px-8 lg:px-12">
+        <div className="grid gap-6 sm:gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
-            <p className="font-mono text-[11px] tracking-[0.28em] text-white/50 uppercase">
+            <p className="font-mono text-[11px] tracking-[0.24em] text-white/50 uppercase sm:tracking-[0.28em]">
               La Maison · Paris &amp; Grasse
             </p>
-            <h2 className="mt-3 font-serif text-4xl font-light tracking-[0.04em] sm:text-5xl lg:text-6xl">
+            <h2 className="mt-3 font-serif text-3xl font-light tracking-[0.04em] sm:text-5xl lg:text-6xl">
               Sculpted Light,{" "}
               <span className="italic text-white/75">Bottled Silence</span>
             </h2>
@@ -107,7 +107,7 @@ export function BrandStory() {
         {/* Cinematic 16:9 Atelier Motion Reveal */}
         <div
           ref={frameRef}
-          className="relative mt-12 aspect-video overflow-hidden rounded-2xl border border-white/12 bg-black"
+          className="relative mt-8 aspect-[4/3] overflow-hidden rounded-2xl border border-white/12 bg-black sm:mt-12 sm:aspect-video"
         >
           <img
             ref={mediaRef}
@@ -126,19 +126,19 @@ export function BrandStory() {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080b12]/80 via-transparent to-transparent"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080b12]/85 via-transparent to-transparent"
           />
 
-          <div className="absolute right-6 bottom-6 left-6 flex flex-wrap items-end justify-between gap-4 sm:right-10 sm:bottom-8 sm:left-10">
+          <div className="absolute right-4 bottom-4 left-4 flex flex-wrap items-end justify-between gap-3 sm:right-10 sm:bottom-8 sm:left-10 sm:gap-4">
             <div>
-              <p className="font-mono text-[10px] tracking-[0.26em] text-white/60 uppercase">
+              <p className="font-mono text-[10px] tracking-[0.22em] text-white/60 uppercase sm:tracking-[0.26em]">
                 Atelier Film Still · 24 FPS Study
               </p>
-              <p className="mt-1 font-serif text-2xl font-light sm:text-3xl">
+              <p className="mt-1 font-serif text-lg font-light sm:text-2xl md:text-3xl">
                 Cold-Macerated Botanicals &amp; Hand-Polished Crystal
               </p>
             </div>
-            <div className="flex gap-6 font-mono text-[11px] tracking-[0.18em] text-white/70 uppercase">
+            <div className="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10px] tracking-[0.16em] text-white/70 uppercase sm:gap-6 sm:text-[11px] sm:tracking-[0.18em]">
               <span>90 Days Maceration</span>
               <span>·</span>
               <span>Zero Labels</span>
@@ -146,7 +146,7 @@ export function BrandStory() {
           </div>
         </div>
 
-        <div className="mt-12 grid gap-8 border-t border-white/10 pt-10 sm:grid-cols-3">
+        <div className="mt-10 grid gap-8 border-t border-white/10 pt-8 sm:mt-12 sm:pt-10 md:grid-cols-3">
           <div>
             <p className="font-mono text-[11px] tracking-[0.24em] text-[#4e78ff] uppercase">
               01 · Optical Glass

@@ -356,18 +356,18 @@ export function HeroBottleStage({
           ))}
       </div>
 
-      {/* Desktop 16:9 Full Cinematic Bottle Canvas (anchored right 60%, clean left 40%) */}
+      {/* Desktop 16:9 Full Cinematic Bottle Canvas (full-bleed edge-to-edge on 1920px+, stacked cleanly on mobile/tablet) */}
       <div
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={handlePointerUp}
         onPointerCancel={handlePointerUp}
-        className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1600px] flex-col justify-between lg:block"
+        className="relative z-10 flex min-h-[100svh] w-full flex-col justify-between lg:block"
       >
         {/* Product Visual Frame */}
         <div
           ref={productWrapRef}
-          className="relative mt-16 aspect-video w-full overflow-hidden lg:absolute lg:inset-0 lg:mt-0 lg:aspect-auto lg:h-full"
+          className="relative mt-[68px] aspect-[4/3] w-full overflow-hidden sm:aspect-[16/10] lg:absolute lg:inset-0 lg:mt-0 lg:aspect-auto lg:h-full"
           style={{
             transform: `translate3d(${dragOffset}px, 0, 0)`,
             transition: dragOffset === 0 ? "transform 0.5s cubic-bezier(0.22,1,0.36,1)" : "none",
@@ -467,175 +467,177 @@ export function HeroBottleStage({
         <ParticleField fragrance={active} />
 
         {/* Left 40% Editorial Copy & Controls */}
-        <div className="relative z-30 flex flex-col justify-between px-5 pt-5 pb-8 sm:px-8 lg:min-h-[100svh] lg:w-[44%] lg:px-12 lg:pt-24 lg:pb-10 xl:w-[41%]">
-          <div ref={textGroupRef} className="my-auto">
-            <div data-reveal className="flex items-center gap-3">
-              <span
-                className="inline-block h-[1px] w-7"
-                style={{ backgroundColor: active.palette.accent }}
-              />
-              <span className="font-mono text-[11px] tracking-[0.28em] uppercase opacity-75">
-                MAISON AURA · NO. {active.number}
-              </span>
-            </div>
-
-            <h1
-              data-reveal
-              className="mt-4 font-serif text-[2.75rem] leading-[0.94] font-light tracking-[0.04em] sm:text-6xl xl:text-[4.4rem]"
-            >
-              {active.name}
-            </h1>
-
-            <p
-              data-reveal
-              className="mt-2.5 text-xs font-medium tracking-[0.24em] uppercase"
-              style={{ color: active.palette.accent }}
-            >
-              {active.subtitle}
-            </p>
-
-            <p
-              data-reveal
-              className="mt-5 max-w-md text-sm leading-relaxed sm:text-[15px]"
-              style={{ color: active.palette.mutedText }}
-            >
-              {active.description}
-            </p>
-
-            {/* Olfactory Triad: Top / Heart / Base */}
-            <div
-              data-reveal
-              className="mt-6 grid max-w-md grid-cols-3 gap-3 border-y py-4"
-              style={{
-                borderColor: isLight
-                  ? "rgba(11,19,36,0.12)"
-                  : "rgba(255,255,255,0.14)",
-              }}
-            >
-              <div>
-                <p className="font-mono text-[10px] tracking-[0.22em] uppercase opacity-55">
-                  Top
-                </p>
-                <p className="mt-1 text-xs font-medium leading-snug">
-                  {active.notes.top.slice(0, 2).join(", ")}
-                </p>
+        <div className="relative z-30 mx-auto w-full max-w-[1600px] lg:min-h-[100svh]">
+          <div className="flex flex-col justify-between px-4 pt-5 pb-8 sm:px-8 lg:min-h-[100svh] lg:w-[44%] lg:px-12 lg:pt-24 lg:pb-10 xl:w-[41%]">
+            <div ref={textGroupRef} className="my-auto">
+              <div data-reveal className="flex items-center gap-3">
+                <span
+                  className="inline-block h-[1px] w-7"
+                  style={{ backgroundColor: active.palette.accent }}
+                />
+                <span className="font-mono text-[11px] tracking-[0.24em] uppercase opacity-75 sm:tracking-[0.28em]">
+                  MAISON AURA · NO. {active.number}
+                </span>
               </div>
-              <div>
-                <p className="font-mono text-[10px] tracking-[0.22em] uppercase opacity-55">
-                  Heart
-                </p>
-                <p className="mt-1 text-xs font-medium leading-snug">
-                  {active.notes.heart.slice(0, 2).join(", ")}
-                </p>
-              </div>
-              <div>
-                <p className="font-mono text-[10px] tracking-[0.22em] uppercase opacity-55">
-                  Base
-                </p>
-                <p className="mt-1 text-xs font-medium leading-snug">
-                  {active.notes.base.slice(0, 2).join(", ")}
-                </p>
-              </div>
-            </div>
 
-            {/* Discover CTA + Prev / Next Controls */}
-            <div data-reveal className="mt-7 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={() => onDiscover(active)}
-                className="group cursor-pointer rounded-full px-6 py-3 text-[11px] font-medium tracking-[0.24em] text-white uppercase shadow-lg transition-all duration-300 hover:-translate-y-0.5"
+              <h1
+                data-reveal
+                className="mt-3 font-serif text-[clamp(2rem,8.4vw,4.35rem)] leading-[0.95] font-light tracking-[0.03em] sm:mt-4 sm:tracking-[0.04em]"
+              >
+                {active.name}
+              </h1>
+
+              <p
+                data-reveal
+                className="mt-2.5 text-[11px] font-medium tracking-[0.2em] uppercase sm:text-xs sm:tracking-[0.24em]"
+                style={{ color: active.palette.accent }}
+              >
+                {active.subtitle}
+              </p>
+
+              <p
+                data-reveal
+                className="mt-4 max-w-md text-sm leading-relaxed sm:mt-5 sm:text-[15px]"
+                style={{ color: active.palette.mutedText }}
+              >
+                {active.description}
+              </p>
+
+              {/* Olfactory Triad: Top / Heart / Base */}
+              <div
+                data-reveal
+                className="mt-5 grid max-w-md grid-cols-1 gap-3 border-y py-4 min-[370px]:grid-cols-3 sm:mt-6"
                 style={{
-                  backgroundColor: active.palette.accent,
-                  boxShadow: `0 12px 28px -8px ${active.palette.glow}`,
+                  borderColor: isLight
+                    ? "rgba(11,19,36,0.12)"
+                    : "rgba(255,255,255,0.14)",
                 }}
               >
-                Discover Fragrance
-              </button>
-
-              <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={goPrev}
-                  aria-label="Previous fragrance"
-                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition hover:scale-105"
-                  style={{
-                    borderColor: isLight
-                      ? "rgba(11,19,36,0.22)"
-                      : "rgba(255,255,255,0.25)",
-                  }}
-                >
-                  <span aria-hidden="true" className="text-sm">
-                    ←
-                  </span>
-                </button>
-                <button
-                  type="button"
-                  onClick={goNext}
-                  aria-label="Next fragrance"
-                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border transition hover:scale-105"
-                  style={{
-                    borderColor: isLight
-                      ? "rgba(11,19,36,0.22)"
-                      : "rgba(255,255,255,0.25)",
-                  }}
-                >
-                  <span aria-hidden="true" className="text-sm">
-                    →
-                  </span>
-                </button>
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.22em] uppercase opacity-55">
+                    Top
+                  </p>
+                  <p className="mt-1 text-xs font-medium leading-snug">
+                    {active.notes.top.slice(0, 2).join(", ")}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.22em] uppercase opacity-55">
+                    Heart
+                  </p>
+                  <p className="mt-1 text-xs font-medium leading-snug">
+                    {active.notes.heart.slice(0, 2).join(", ")}
+                  </p>
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.22em] uppercase opacity-55">
+                    Base
+                  </p>
+                  <p className="mt-1 text-xs font-medium leading-snug">
+                    {active.notes.base.slice(0, 2).join(", ")}
+                  </p>
+                </div>
               </div>
-            </div>
-          </div>
 
-          {/* Bottom Collection Index Rail (00 - 06) */}
-          <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-3">
-            <div
-              role="tablist"
-              aria-label="Fragrance selector"
-              className="flex items-center gap-1.5"
-            >
-              {experiences.map((item, idx) => {
-                const isSelected = idx === activeIndex;
-                return (
+              {/* Discover CTA + Prev / Next Controls */}
+              <div data-reveal className="mt-6 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-4">
+                <button
+                  type="button"
+                  onClick={() => onDiscover(active)}
+                  className="group min-h-[44px] cursor-pointer rounded-full px-6 py-3 text-[11px] font-medium tracking-[0.22em] text-white uppercase shadow-lg transition-all duration-300 hover:-translate-y-0.5 sm:tracking-[0.24em]"
+                  style={{
+                    backgroundColor: active.palette.accent,
+                    boxShadow: `0 12px 28px -8px ${active.palette.glow}`,
+                  }}
+                >
+                  Discover Fragrance
+                </button>
+
+                <div className="flex items-center gap-2">
                   <button
-                    key={item.id}
                     type="button"
-                    role="tab"
-                    aria-selected={isSelected}
-                    aria-label={`Select ${item.number} ${item.name}`}
-                    onClick={() => onSelectIndex(idx)}
-                    className="cursor-pointer rounded-full px-2.5 py-1 font-mono text-[11px] tracking-[0.12em] transition-all duration-300"
+                    onClick={goPrev}
+                    aria-label="Previous fragrance"
+                    className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition hover:scale-105"
                     style={{
-                      backgroundColor: isSelected
-                        ? item.palette.accent
-                        : "transparent",
-                      color: isSelected
-                        ? "#ffffff"
-                        : isLight
-                          ? "rgba(11,19,36,0.62)"
-                          : "rgba(255,255,255,0.62)",
-                      border: isSelected
-                        ? `1px solid ${item.palette.accent}`
-                        : isLight
-                          ? "1px solid rgba(11,19,36,0.14)"
-                          : "1px solid rgba(255,255,255,0.14)",
+                      borderColor: isLight
+                        ? "rgba(11,19,36,0.22)"
+                        : "rgba(255,255,255,0.25)",
                     }}
                   >
-                    {item.number}
+                    <span aria-hidden="true" className="text-sm">
+                      ←
+                    </span>
                   </button>
-                );
-              })}
+                  <button
+                    type="button"
+                    onClick={goNext}
+                    aria-label="Next fragrance"
+                    className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border transition hover:scale-105"
+                    style={{
+                      borderColor: isLight
+                        ? "rgba(11,19,36,0.22)"
+                        : "rgba(255,255,255,0.25)",
+                    }}
+                  >
+                    <span aria-hidden="true" className="text-sm">
+                      →
+                    </span>
+                  </button>
+                </div>
+              </div>
             </div>
 
-            <span className="hidden font-mono text-[10px] tracking-[0.22em] uppercase opacity-55 sm:inline">
-              ← → Keys or Swipe
-            </span>
+            {/* Bottom Collection Index Rail (00 - 06) */}
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-3 pt-2 sm:mt-8 sm:gap-4 sm:pt-3">
+              <div
+                role="tablist"
+                aria-label="Fragrance selector"
+                className="flex flex-wrap items-center gap-1.5"
+              >
+                {experiences.map((item, idx) => {
+                  const isSelected = idx === activeIndex;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      aria-label={`Select ${item.number} ${item.name}`}
+                      onClick={() => onSelectIndex(idx)}
+                      className="min-h-[34px] min-w-[34px] cursor-pointer rounded-full px-2.5 py-1 font-mono text-[11px] tracking-[0.12em] transition-all duration-300"
+                      style={{
+                        backgroundColor: isSelected
+                          ? item.palette.accent
+                          : "transparent",
+                        color: isSelected
+                          ? "#ffffff"
+                          : isLight
+                            ? "rgba(11,19,36,0.62)"
+                            : "rgba(255,255,255,0.62)",
+                        border: isSelected
+                          ? `1px solid ${item.palette.accent}`
+                          : isLight
+                            ? "1px solid rgba(11,19,36,0.14)"
+                            : "1px solid rgba(255,255,255,0.14)",
+                      }}
+                    >
+                      {item.number}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <span className="hidden font-mono text-[10px] tracking-[0.22em] uppercase opacity-55 sm:inline">
+                ← → Keys or Swipe
+              </span>
+            </div>
           </div>
         </div>
 
         {/* Bottom-Right Subtle Choreography Readout (Visible on 00 Signature 6s Sequence) */}
         {hasKeyframes && (
-          <div className="relative z-30 mx-5 mb-5 flex flex-wrap items-center justify-between gap-3 rounded-full border border-[#0b1324]/12 bg-white/65 px-4 py-2 text-[#0b1324] glass-panel sm:mx-8 lg:absolute lg:right-10 lg:bottom-8 lg:mx-0 lg:mb-0">
+          <div className="relative z-30 mx-4 mb-5 flex flex-wrap items-center justify-between gap-2.5 rounded-2xl border border-[#0b1324]/12 bg-white/70 px-4 py-2.5 text-[#0b1324] glass-panel sm:mx-8 sm:rounded-full sm:py-2 lg:absolute lg:right-10 lg:bottom-8 lg:mx-0 lg:mb-0">
             <button
               type="button"
               onClick={handleTogglePlay}

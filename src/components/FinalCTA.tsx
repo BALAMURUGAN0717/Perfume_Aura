@@ -11,7 +11,7 @@ export function FinalCTA({ activeFragrance, onDiscover }: FinalCTAProps) {
   return (
     <section
       id="discover"
-      className="relative overflow-hidden border-t border-white/10 bg-[#080b12] py-28 text-center text-[#f4f6fa] sm:py-36"
+      className="relative overflow-hidden border-t border-white/10 bg-[#080b12] py-20 text-center text-[#f4f6fa] sm:py-28 lg:py-36"
     >
       <div
         aria-hidden="true"
@@ -21,11 +21,11 @@ export function FinalCTA({ activeFragrance, onDiscover }: FinalCTAProps) {
         }}
       />
 
-      <div className="relative z-10 mx-auto max-w-3xl px-5 sm:px-8">
-        <p className="font-mono text-[11px] tracking-[0.3em] text-white/55 uppercase">
+      <div className="relative z-10 mx-auto max-w-3xl px-4 sm:px-8">
+        <p className="font-mono text-[11px] tracking-[0.24em] text-white/55 uppercase sm:tracking-[0.3em]">
           Private Tasting &amp; Sensory Discovery
         </p>
-        <h2 className="mt-4 font-serif text-4xl font-light tracking-[0.04em] sm:text-6xl">
+        <h2 className="mt-4 font-serif text-3xl font-light tracking-[0.04em] sm:text-5xl lg:text-6xl">
           Experience the Six Editions
         </h2>
         <p className="mx-auto mt-5 max-w-xl text-sm leading-relaxed text-white/65 sm:text-base">
@@ -34,11 +34,11 @@ export function FinalCTA({ activeFragrance, onDiscover }: FinalCTAProps) {
           to the interactive stage to witness the cobalt crystal choreography.
         </p>
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-4">
+        <div className="mt-9 flex flex-col items-center justify-center gap-3.5 sm:mt-10 sm:flex-row sm:gap-4">
           <button
             type="button"
             onClick={onDiscover}
-            className="cursor-pointer rounded-full px-8 py-3.5 text-[11px] font-medium tracking-[0.24em] text-white uppercase shadow-xl transition-all duration-300 hover:-translate-y-0.5"
+            className="min-h-[46px] w-full cursor-pointer rounded-full px-8 py-3.5 text-[11px] font-medium tracking-[0.22em] text-white uppercase shadow-xl transition-all duration-300 hover:-translate-y-0.5 sm:w-auto sm:tracking-[0.24em]"
             style={{
               backgroundColor: activeFragrance.palette.accent,
               boxShadow: `0 16px 36px -10px ${activeFragrance.palette.glow}`,
@@ -49,7 +49,7 @@ export function FinalCTA({ activeFragrance, onDiscover }: FinalCTAProps) {
 
           <a
             href="#hero"
-            className="rounded-full border border-white/20 px-8 py-3.5 text-[11px] font-medium tracking-[0.24em] text-white/85 uppercase transition hover:border-white hover:text-white"
+            className="flex min-h-[46px] w-full items-center justify-center rounded-full border border-white/20 px-8 py-3.5 text-[11px] font-medium tracking-[0.22em] text-white/85 uppercase transition hover:border-white hover:text-white sm:w-auto sm:tracking-[0.24em]"
           >
             Return to Hero Stage
           </a>

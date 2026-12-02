@@ -60,6 +60,7 @@ export function ParticleField({ fragrance }: ParticleFieldProps) {
     const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const isNarrowMobile = window.matchMedia("(max-width: 639px)").matches;
 
     const nodes = container.querySelectorAll<HTMLElement>("[data-particle]");
     if (!nodes.length) return;
@@ -71,6 +72,11 @@ export function ParticleField({ fragrance }: ParticleFieldProps) {
 
     const ctx = gsap.context(() => {
       nodes.forEach((node, index) => {
+        // Keep mobile GPU compositing lean while preserving full atmosphere on tablet/desktop
+        if (isNarrowMobile && index >= 8) {
+          gsap.set(node, { display: "none" });
+          return;
+        }
         const seed = seeds[index];
         if (!seed) return;
 

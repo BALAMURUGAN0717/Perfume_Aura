@@ -73,13 +73,19 @@ body {
   scrollbar-width: none;
 }
 
-/* Ensure hero bottle, cap, glass loop, and platform remain 100% uncropped on short/wide laptop viewports */
+/* Ensure hero bottle, cap, glass loop, and platform remain 100% visible across mobile, tablet, and desktop */
 .hero-stage-img {
   object-fit: cover;
-  object-position: 72% center;
+  object-position: 92% center;
 }
 
 @media (min-width: 640px) {
+  .hero-stage-img {
+    object-position: 86% center;
+  }
+}
+
+@media (min-width: 1024px) {
   .hero-stage-img {
     object-position: center 64%;
   }
